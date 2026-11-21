@@ -1,0 +1,99 @@
+# 포그스탬프 (FogStamp) — 전체 안내 및 기술·개인정보 명세
+
+- **서비스명:** 포그스탬프 (FogStamp)
+- **운영자:** CrayonSmile (크레용스마일, 대한민국 개인사업자)
+- **문의처:** `crayonsmile.games@gmail.com`
+- **스튜디오 홈페이지:** https://crayonsmilegames.github.io/
+- **공식 웹사이트:** https://crayonsmilegames.github.io/fogstamp-site/
+- **개인정보처리방침:** https://crayonsmilegames.github.io/fogstamp-site/privacy/
+- **서비스 이용약관:** https://crayonsmilegames.github.io/fogstamp-site/terms/
+- **Android 패키지명:** `com.fogstamp.app` (버전 `0.2.0`, `versionCode: 1` / Wear OS 동반 앱 `versionCode: 2`, `minSdk: 30`)
+- **이용 대상 연령:** 만 16세 이상 (16+)
+- **법적 문서 기준일:** 2026년 11월 21일 (시행일 `2026-11-21`, 이용약관 `v1.0`)
+- **요금 및 수익화:** 무료 앱 · 광고 없음 · 인앱결제(IAP) 없음 · 구독 없음 · 광고/분석 SDK 없음
+
+---
+
+## 1. 서비스 개요 및 핵심 기능
+
+포그스탬프는 일상의 이동으로 지도 위 갈색 안개(`#30241C`)를 걷어내고, 실제 걸어간 장소에서 기념 스탬프와 이야기를 모으는 Android 중심 현실 탐험 앱입니다.
+
+1. **안개 지도 (Fog-of-War, 20m 격자)**
+   - 위치 기록을 켜고 이동하면 20m Web Mercator 격자 단위로 안개가 걷힙니다.
+   - 2분을 초과한 GPS 수신 공백이나 2km를 넘는 급변 구간은 직선으로 연결하지 않고 분리합니다.
+   - 모의 위치(`mocked`), 정확도 50m 초과(일반 경로/안개는 30m 이하 기준, 일부 실내 프로필은 50m 이하 체류 판정), 120초 초과 지연 좌표, 350m/s 초과 이상 속도는 배제합니다.
+2. **전국 66개 지역 · 384곳 활성 장소 카탈로그 (`2026-11-21.49`)**
+   - **활성 장소 384곳:** 메인 명소 267곳 + 숨은(발견) 장소 117곳 (이 중 방문 판정 활성 383곳, `wq-place-kr60-cef5ad289454` 반월호수 1곳은 `visitEnabled: false`).
+   - **지역 분포(66개 시·구·군):** 서울특별시 25개 구(199곳), 경기도 31개 시·군(166곳, 부천시 22곳 포함), 부산광역시 10개 구·군(19곳).
+   - **6개 장소 분류:** 자연(63), 문화(218), 예술(50), 물길(17), 카페(19), 아이와(17).
+   - **은퇴 장소 58곳:** 데이터 권리 검수에 따라 좌표·주소·소개·출처를 제거하고 기존 사용자 기록 호환용 ID·이름·그림 키만 남긴 은퇴 레코드입니다.
+   - **숨은 스탬프:** 미발견 상태에서는 지도·검색·워치에 장소 이름과 그림을 노출하지 않고 도감에만 "○○동 어딘가"로 표시되며, 발견 범위(공원 경계 + 50m 등)에서 확인되면 열립니다. 선택 옵션으로 발견 범위 바깥 150m 띠 진입 시 하루 최대 3회(장소당 1일 1회, 120초 간격) 워치 진동·지도 알약 힌트를 제공합니다.
+3. **방문 확인 및 사후 수동 찍기**
+   - 정확도 30m 이하, 이동 속도 3.5m/s 이하로 허용 구역 내에서 45초 초과 공백 없이 최소 3개 위치와 60초 체류가 확인되면 "찍을 수 있는 스탬프"가 됩니다.
+   - 위치 기록을 끈 뒤에도 **기록을 끄기 전에 이미 방문이 확인된 스탬프는 나중에 수동으로 찍을 수 있습니다.**
+4. **테마 랠리 (Theme Rallies)**
+   - 정의된 71개 코스 중 은퇴 장소를 포함한 35개 코스가 은퇴 처리되어, 현재 **36개 테마 랠리**를 시작할 수 있습니다(동일 지역 내 직선 3km 이내 메인 명소 3곳 연결, 한 번에 1코스 진행).
+5. **동네 밝힘률 및 칭호 (부천시 37개동 + 서울 구로구 16개동 = 53개 행정동)**
+   - 행정동 내 걸을 수 있는 길 20m 격자 칸 대비 걸은 길 칸 비율로 계산하며, `Lv1(10%)` ~ `Lv6(100%)` 탐험가 칭호를 부여합니다.
+   - 길 칸을 100% 모두 걸어 `Lv6`을 달성하면 해당 행정동 경계 안쪽 전체의 안개가 걷힙니다(경계 안쪽 6m~46m 부드러운 페더링).
+6. **계절·시간대 변형, 한줄 일기, 탐험 주사위 및 결산 카드**
+   - **계절·시간대 변형:** 5개 장소, 10종 그림(`벚꽃` 3.25~4.20, `야경` 태양고도 -6° 이하, `눈` 12.1~3.10 겨울창 내 사용자 직접 확인 — 외부 날씨 API 미호출).
+   - **한줄 일기:** 찍은 스탬프에 최대 60자의 메모를 기기 내 저장합니다.
+   - **탐험 주사위:** 미방문 장소를 1.5km → 3km → 6km 반경으로 추천합니다(길찾기 아님).
+   - **주간·연말 결산 카드:** 한국 날짜 기준 주간(월~일) 및 12월 연말 결산을 1080px PNG로 미리보고 공유합니다.
+
+---
+
+## 2. 개인정보 보호 및 데이터 아키텍처 (코드 검증 기준)
+
+### 2.1 기본 원칙 및 권한
+- **위치 기록 기본값:** `OFF` (첫 실행 온보딩만으로 OS 권한을 요청하지 않음).
+- **권한 분리:** 화면 기록(`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, 5초 간격)과 일상 자동 기록(`ACCESS_BACKGROUND_LOCATION`, 사전 고지 시트 후 요청, `FOREGROUND_SERVICE_LOCATION` 상단 알림 `"포그스탬프 · 일상 탐험 기록"`)을 구분합니다.
+- **알림 및 잠금화면 보호:** Android 13+ `POST_NOTIFICATIONS`, `VIBRATE`. 스탬프 알림 채널 3종(`enter`, `ready`, `quiet`)은 무음이며 `Notification.VISIBILITY_PRIVATE`로 잠금화면에는 `"포그스탬프 / 스탬프 알림이 있어요"`만 표시하고 `setLocalOnly(true)`를 적용합니다.
+- **제거된 권한:** `ACCESS_LOCAL_NETWORK`, `RECORD_AUDIO`, `SYSTEM_ALERT_WINDOW`, `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE`는 매니페스트에서 제거(`tools:node="remove"`)되었습니다.
+- **광고·분석 SDK:** 0개 (로그인·회원가입 서버 없음, 사용자 위치 보관 서버 없음).
+
+### 2.2 기기 내 저장소, 보관 기간 및 4단계 삭제
+- **주 DB (`worldquest-v1.db`, `PRAGMA journal_mode = WAL; PRAGMA secure_delete = ON;`):**
+  - `points` (원시 좌표·시각·정확도): **30일** 보관 후 앱 실행/복귀/수집 시 정리.
+  - `explored`, `explored_lod` (20m 공간 격자 셀, 시각·순서 없음): 삭제 전까지 보관.
+  - `visits`, `discoveries`, `stamp_ledger`, `stamp_alerts`: 삭제 전까지 보관.
+  - **30일 만료 후에도 남는 파생·부가 데이터:** `day_stats`(일별 추정 거리), `day_cells`(일별 새 칸·동별 칸), `diaries`(최대 60자 일기), `stamp_variants`(한정 변형), `rally_completions`(랠리 완주), `hidden_alerts`(7일 경과 시 자동 삭제).
+- **별도 희소 집계 DB (`worldquest-rarity-v1.db`):** 무작위 설치 UUID, 동의 상태(`unasked`/`on`/`off`), 전송/삭제 대기열, 영수증, 집계 캐시.
+- **임시 캐시:** MapLibre 타일 캐시 최대 **128 MiB**, 네이티브 안개 PNG 캐시(`worldquest-fog-native-v3`) 최대 **24 MiB**(15초 유예 후 회수), 휴대폰 발신 워치 그림 캐시(`watch-art-out`) 최대 2개 PNG.
+- **4단계 삭제 (`내 정보 > 데이터 지우기`):**
+  1. `이동 기록 지우기`: `points`, `day_stats`, `day_cells`, 진단 상태 삭제 (탐험 지도·스탬프 유지).
+  2. `탐험 지도 초기화`: `explored`, `explored_lod`, `day_cells` 삭제 (이동선·스탬프 유지, 과거 경로 재반영 안 함).
+  3. `스탬프와 방문 기록 지우기`: `visits`, `discoveries`, `stamp_alerts`, `diaries`, `stamp_variants`, `rally_completions`, `hidden_alerts`, 활성 랠리 삭제 + 원장 세대 재발급 + 참여 시 서버 `/v1/forget` 예약.
+  4. `모든 데이터 초기화`: 위 전체 및 `settings` 삭제, 온보딩 복귀 + `/v1/forget` 예약.
+- **보안·백업 한계:** `android:allowBackup="false"`로 클라우드 자동 백업이 꺼져 있으며, **로컬 SQLite 파일 자체에 별도 DB 암호화(SQLCipher 등)는 적용되어 있지 않습니다.**
+
+### 2.3 외부 네트워크 통신 상세
+1. **소개 웹사이트 (`https://crayonsmilegames.github.io/fogstamp-site/`):**
+   - 폼, 광고, 분석 스크립트, 쿠키, `localStorage`, `sessionStorage`, 서비스워커 없음.
+   - GitHub Pages 호스팅으로 접속 시 IP·요청 정보가 GitHub 서버(국외 포함)에 전달될 수 있음.
+   - 웹폰트(Google Fonts): 소개 웹사이트는 화면 표시를 위해 Google Fonts(`fonts.googleapis.com` / `fonts.gstatic.com`)에서 영문·숫자 웹폰트(`Instrument Sans`, `DM Mono`)를 불러오며(한글은 기기 시스템 글꼴 사용), 이 과정에서 이용자의 IP 주소 및 브라우저 요청 정보가 국외 Google 서버에 전달될 수 있음(`https://policies.google.com/privacy`).
+   - (참고: 앱 내 별도 PC 웹 동반 보기 화면만 브라우저 `localStorage` `wq.*` 사용, 휴대폰과 미동기화.)
+2. **온라인 지도 (`mapConsent` 동의 시 선택 사용):**
+   - `tile.openstreetmap.org`로 IP, User-Agent(`FogStamp/0.2 ...`), 열람 타일 좌표(`z/x/y`) 전달. 전체 이동 경로 업로드 없음.
+3. **선택 동의 희소 스탬프 집계 (`https://worldquest-rarity.crayonsmile.workers.dev`):**
+   - Cloudflare Workers + D1 무료 플랜. 초기 상태 `unasked`; 미응답·거절·구 테스트 데이터 호환용 레거시 어린이 프로필(`childAllowed: false`)은 전송 금지.
+   - 참여 동의 시 무작위 설치 UUID v4와 장소 ID(`place`)만 전송(좌표·경로·획득 시각·별명·연령대·일기·광고 ID 미전송).
+   - 서버 DB는 `HMAC(비밀키, install:place)` 키(`claims`), 장소별 카운트·최초 기록 서버 수신 시각(`stamp_counts.first_at`), 남용 방지용 IP의 HMAC 앞 16자·KST 일일 요청 수(`limits`, 일일 500건 상한, 지난 날짜 행은 이후 요청 시 2% 확률로 정리) 저장.
+   - HTTPS 통신 중 원본 IP(`CF-Connecting-IP`)가 Cloudflare 글로벌 인프라에 전달되므로 **"완전한 익명 데이터"로 단정하지 않음.**
+   - 참여 철회·삭제 시 `/v1/forget` 전송(오프라인 시 대기열 재시도, 전송 전 앱 제거 시 서버 전달 불가), 삭제 후에도 `stamp_counts.first_at`은 기기 연결 없이 잔존.
+4. **Wear OS 동반 앱 연동:**
+   - Google Play Services Wearable(`Wear OS Data Layer`) 사용(원격 시 Google 서버 경유 가능).
+   - 기록 상태, 알림 설정, 원장 세대/개정번호, 공개된 장소 ID·이름(40자)·등급·획득 시각, 224×224 PNG 그림(워치 `noBackupFilesDir/watch-art-v1` 최대 24장·1 MiB 캐시), 숨은 힌트 `"hidden"` 단어만 전송. GPS 좌표·이동 경로·미발견 숨은 장소 이름 및 그림 미전송.
+5. **수동 내보내기 및 결산 카드 공유:**
+   - `worldquest-summary.json`: 별명, 내보낸 시각, 장소 ID·날짜·수집 여부, 일별 추정 거리(좌표·이동선·연령대·일기 제외).
+   - 결산 카드 PNG: ‘밝힌 길 모양 넣기’ 스위치 **기본 ON** 시 상대 격자 길 모양 실루엣 + 최고 상승 행정동 이름·상승폭 포함(절대 좌표·주소·장소명·지도 타일 제외). OFF 시 길 모양과 행정동 이름 모두 제외.
+
+---
+
+## 3. 이용 대상 연령(만 16세 이상) 및 법적 고지 요약
+
+- **이용 대상 연령:** 만 16세 이상(16+). 만 16세 미만 및 만 14세 미만 아동을 대상으로 설계되지 않았습니다.
+- **로컬 자기확인 및 레거시 호환:** 온보딩(`parts.tsx`)은 본인인증 없이 로컬 체크박스("만 16세 이상이에요", `age: 'adult'`, `family: false`)를 사용합니다. 기존 테스트 빌드의 가족 동행 기능과 3단계 연령 선택은 2026-11-21 종료되었으며, 구 버전에서 `'teen'`/`'child'`로 저장된 프로필은 재실행 시 만 16세 이상 확인을 다시 묻고(`!ageConfirmed(profile)`), 코드 내 레거시 `teen`/`child`/`family` 필드 및 `child` 가드(`recorder.ts`, `rarityCore.ts`)는 이전 저장 데이터 호환을 위해서만 남아 있습니다.
+- **비보증 영역:** 내비게이션/길찾기 아님, 운동량/피트니스 측정 아님, 공식 방문 인증 아님, 금전적 보상 없음, 사유지·출입금지 구역 진입 금지.
+- **오픈데이터 출처:** © OpenStreetMap 기여자(`ODbL 1.0`), 통계청 SGIS 행정동 경계 가공(`vuski/admdongkor`, `CC BY 4.0`), 서울특별시 주요 공원현황(`공공누리 제1유형`), 한국관광공사 `TourAPI` 및 공공데이터포털 전국도시공원정보표준데이터(`이용허락범위 제한 없음` 등).

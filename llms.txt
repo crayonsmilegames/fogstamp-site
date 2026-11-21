@@ -1,0 +1,32 @@
+# 포그스탬프 (FogStamp)
+
+> 포그스탬프(FogStamp)는 CrayonSmile(크레용스마일)이 개발한 한국어 동네 탐험 및 스탬프 수집 Android 앱입니다. 일상 이동으로 지도의 안개를 걷어내고, 66개 시·구·군의 384곳 활성 장소와 36개 시작 가능 테마 랠리를 걸으며 스탬프를 모읍니다. 위치 기록은 기본 꺼짐(OFF)이며 로그인·광고·행동 분석 SDK 없이 기기 내 SQLite에 기록을 보관합니다.
+
+## Core Facts
+
+- **App Name:** 포그스탬프 (FogStamp, Android package `com.fogstamp.app`, version `0.2.0`)
+- **Operator:** CrayonSmile (크레용스마일, 대한민국 개인사업자)
+- **Contact:** `crayonsmile.games@gmail.com`
+- **Studio URL:** https://crayonsmilegames.github.io/
+- **Website:** https://crayonsmilegames.github.io/fogstamp-site/
+- **Target Age:** 만 16세 이상 (16+)
+- **Effective Date (Legal Docs):** 2026-11-21 (Terms v1.0)
+- **Pricing & Ads:** 무료 앱 · 광고 없음 · 인앱결제(IAP) 없음 · 구독 없음
+- **Catalog (`2026-11-21.49`):** 384곳 활성 장소(메인 267 · 숨은 발견 117, 방문 가능 383곳) · 58곳 은퇴 장소 · 66개 지역(서울 25구 199곳 · 경기 31시군 166곳 · 부산 10구군 19곳) · 71개 정의된 테마 랠리 중 36개 시작 가능(35개 은퇴)
+- **Local-First Privacy:** 위치 기록 기본 OFF · 원시 이동선 30일 보관 · 20m 공간 탐험 셀 및 스탬프는 삭제 전까지 기기 보관 · 4단계 구분 삭제 · Android 자동 백업 비활성화(`allowBackup="false"`) · 광고/분석 SDK 0개
+- **Optional External Requests:** ① 온라인 지도 켜기 선택 시 OpenStreetMap 공용 타일(`tile.openstreetmap.org`, IP·타일 영역 전송), ② 만 16세 이상 이용자가 별도 동의(Opt-in) 시 희소 스탬프 집계(`worldquest-rarity.crayonsmile.workers.dev`, 무작위 설치 UUID·장소 ID 전송, 완전 익명으로 단정하지 않음), ③ Wear OS 워치 연동
+
+## Pages & Documentation
+
+- [포그스탬프 공식 소개](https://crayonsmilegames.github.io/fogstamp-site/): 앱 소개, 주요 기능, 자주 묻는 질문(FAQ)
+- [개인정보처리방침](https://crayonsmilegames.github.io/fogstamp-site/privacy/): 웹사이트·이메일·Android 앱·Wear OS 워치·선택 동의 희소 집계의 상세 개인정보 처리 기준 (시행일 2026-11-21)
+- [서비스 이용약관](https://crayonsmilegames.github.io/fogstamp-site/terms/): 만 16세 이상 이용 대상, 무료 제공, 야외 안전, 비보증 범위, 오픈데이터 출처 및 책임 한계 (v1.0, 시행일 2026-11-21)
+- [전체 기술·정책 상세 문서](https://crayonsmilegames.github.io/fogstamp-site/llms-full.txt): AI 크롤러 및 검색엔진용 전체 기능·데이터·법적 명세
+- [CrayonSmile 스튜디오](https://crayonsmilegames.github.io/): 운영자 크레용스마일 공식 홈페이지
+
+## Important Disclaimers (Do Not Misstate)
+
+- **Not a navigation, fitness, or official verification app:** 길찾기·내비게이션, 운동량/칼로리/건강 측정, 지자체·기관 공식 방문 인증이나 금전적 보상을 제공하지 않습니다.
+- **Not directed to children under 16:** 서비스 이용 대상 연령은 만 16세 이상입니다. 앱 온보딩은 본인인증 없는 로컬 자기확인 체크박스("만 16세 이상이에요", `age: 'adult'`, `family: false`)를 사용하며, 가족 동행 기능은 2026-11-21 종료되었고 레거시 `teen`/`child`/`family` 필드 및 `child` 가드는 구 버전 저장 데이터 호환을 위해서만 유지됩니다.
+- **Rarity aggregation is NOT "completely anonymous":** 선택 동의 희소 집계는 무작위 설치 번호와 장소 ID, 통신상 IP(Cloudflare 엣지 및 HMAC 앞 16자 일일 상한)를 처리하므로 '완전한 익명 데이터'라고 표현하지 않습니다.
+- **No fabricated store links:** 현재 공식 웹사이트 기준으로 확정된 Google Play 스토어 다운로드 URL이나 평점·리뷰 수치는 게시하지 않습니다.
