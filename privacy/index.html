@@ -119,29 +119,6 @@
       <li><span>버전 · 시행일</span>1.0 · 2026년 11월 21일</li>
       <li><span>문의</span><a href="mailto:crayonsmile.games@gmail.com">crayonsmile.games@gmail.com</a></li>
     </ul>
-
-    <div class="summary-grid" aria-label="개인정보 처리 핵심 요약">
-      <div class="summary-card">
-        <span class="summary-card__label">위치 기록 기본값</span>
-        <strong class="summary-card__value">기본 꺼짐(OFF)</strong>
-        <p class="summary-card__detail">온보딩만으로는 위치 권한을 요청하지 않으며, 화면 기록과 일상 자동 기록을 분리해 선택합니다.</p>
-      </div>
-      <div class="summary-card">
-        <span class="summary-card__label">저장 및 보관 기준</span>
-        <strong class="summary-card__value">경로 30일 · 지도/스탬프 기기 보관</strong>
-        <p class="summary-card__detail">원시 이동선(points)은 기기 SQLite에 30일 보관 후 정리하고, 공간 셀·스탬프·일기는 삭제 전까지 기기에 남습니다.</p>
-      </div>
-      <div class="summary-card">
-        <span class="summary-card__label">추적·광고 SDK</span>
-        <strong class="summary-card__value">없음 (0개)</strong>
-        <p class="summary-card__detail">로그인·광고 SDK·행동 분석 SDK를 탑재하지 않으며, Android 자동 백업(allowBackup=false)도 꺼져 있습니다.</p>
-      </div>
-      <div class="summary-card">
-        <span class="summary-card__label">선택 외부 통신</span>
-        <strong class="summary-card__value">온라인 지도 · 희소 집계(Opt-in)</strong>
-        <p class="summary-card__detail">선택 동의 시에만 OSM 타일(IP·열람 영역) 또는 Cloudflare Workers/D1 희소 집계(무작위 설치 UUID·장소 ID)와 통신합니다.</p>
-      </div>
-    </div>
   </header>
 
   <div class="legal-layout">
@@ -156,7 +133,7 @@
         <li><a href="#sec-6">제6조 온라인 지도(OSM) 열람 통신</a></li>
         <li><a href="#sec-7">제7조 선택 동의 희소 스탬프 집계</a></li>
         <li><a href="#sec-8">제8조 수동 내보내기·결산 카드·워치 연동</a></li>
-        <li><a href="#sec-9">제9조 이용 대상 연령(만 16세 이상)</a></li>
+        <li><a href="#sec-9">제9조 이용 대상 연령 (만 16세 이상)</a></li>
         <li><a href="#sec-10">제10조 권리 행사·책임 한계·문의처</a></li>
         <li><a href="#sec-11">제11조 외부 처리 및 국외 이전 요약</a></li>
         <li><a href="#sec-12">제12조 방침 변경 및 시행</a></li>
@@ -190,7 +167,7 @@
 
       <article class="legal-article" id="sec-4">
         <h2><span class="legal-article__num">제4조</span>Android 앱이 기기 내에서 처리하는 정보 및 접근권한</h2>
-        <p>기기 내 처리 항목: ① 프로필·설정(별명 1~20자, 만 16세 이상 자기확인 여부 age: 'adult' 및 구 버전 호환용 레거시 teen/child/family 필드, 선택 지역, 지도·알림·스탬프 단순화·결산 설정), ② 위치·탐험 데이터(위치 기록을 켠 경우 위도·경도, 시각, 정확도, 속도, 모의 위치 여부, 이동 구간, 한국 날짜, 20m Web Mercator 탐험 셀), ③ 스탬프·활동 데이터(장소 발견, 방문 확인·스탬프 수집 시각, 원장 개정 정보, 한줄 일기 최대 60자, 계절 변형, 랠리 진행·완주 기록, 날짜별 추정 거리·새 칸 수). 앱은 광고·분석 SDK를 탑재하지 않습니다.</p>
+        <p>기기 내 처리 항목: ① 프로필·설정(별명 1~20자, 만 16세 이상 확인 여부, 선택 지역, 지도·알림·스탬프 단순화·결산 설정), ② 위치·탐험 데이터(위치 기록을 켠 경우 위도·경도, 시각, 정확도, 속도, 모의 위치 여부, 이동 구간, 한국 날짜, 20m Web Mercator 탐험 셀), ③ 스탬프·활동 데이터(장소 발견, 방문 확인·스탬프 수집 시각, 원장 개정 정보, 한줄 일기 최대 60자, 계절 변형, 랠리 진행·완주 기록, 날짜별 추정 거리·새 칸 수). 앱은 광고·분석 SDK를 탑재하지 않습니다.</p>
         <p>위치 기록 기본 OFF 및 전경/배경 분리: 위치 기록은 최초 꺼짐(OFF)으로 시작하며 첫 실행만으로 OS 권한을 요청하지 않습니다. 화면을 보는 동안 기록(약 5초 간격 고정밀)과 일상 자동 기록(백그라운드 위치 권한 ACCESS_BACKGROUND_LOCATION 사전 고지 시트 후 요청, 약 30초 저전력 감지 + 필요 시 10초 이내 단발 고정밀 보정)을 구분합니다. 기록을 끄면 즉시 저장 게이트를 닫고 OS 위치 구독을 멈추며 이후 늦게 도착한 콜백은 버립니다. 강제 종료·재부팅·절전 상태에서는 연속 기록이 보장되지 않으며 2분 초과 공백 및 2km 초과 구간은 잇지 않습니다.</p>
         <p>앱 선언 권한: 정확한/대략적 위치(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION), 백그라운드 위치(ACCESS_BACKGROUND_LOCATION), 포그라운드 서비스 및 위치 유형(FOREGROUND_SERVICE, FOREGROUND_SERVICE_LOCATION — 자동 기록 중 '포그스탬프 · 일상 탐험 기록' 상단 알림 상시 표시), Android 13+ 알림(POST_NOTIFICATIONS), 진동(VIBRATE), 재부팅 완료 수신(RECEIVE_BOOT_COMPLETED), 인터넷(INTERNET). 반면 로컬 네트워크·오디오 녹음·다른 앱 위 그리기·외부 저장소 읽기/쓰기 권한은 매니페스트에서 제거(tools:node=remove)되어 사용하지 않습니다.</p>
         <p>잠금 화면 알림 보호: 스탬프 장소 진입·찍기 가능·조용히 알림 등 세 채널은 모두 무음이며 Notification.VISIBILITY_PRIVATE 및 setLocalOnly(true)가 적용되어 잠금 화면에는 장소 이름 없이 '포그스탬프 / 스탬프 알림이 있어요'만 표시됩니다. 장소 진입 알림은 30분 후 자동 소멸합니다.</p>
@@ -216,7 +193,7 @@
 
       <article class="legal-article" id="sec-7">
         <h2><span class="legal-article__num">제7조</span>선택 동의 희소 스탬프 집계 (Cloudflare Workers + D1)</h2>
-        <p>희소 스탬프 집계(장소별 획득 기기 수 및 첫 기록 여부)는 전적으로 선택 동의(Opt-in)로 동작합니다. 기본 상태는 미응답(unasked)이며, 동의 전·거절 시·구 테스트 데이터 호환용 레거시 어린이 프로필(child, childAllowed: false)에서는 어떠한 정보도 전송하지 않습니다.</p>
+        <p>희소 스탬프 집계(장소별 획득 기기 수 및 첫 기록 여부)는 전적으로 선택 동의(Opt-in)로 동작합니다. 기본 상태는 미선택이며, 동의 전이나 거절 시에는 어떠한 정보도 전송하지 않습니다.</p>
         <p>동의 후 전송 항목: 첫 참여 시 생성한 무작위 설치 번호(UUID v4)와 찍은 스탬프 장소 ID만 https://worldquest-rarity.crayonsmile.workers.dev 로 전송합니다(기존 보유 스탬프도 40개 묶음으로 나눠 전송 가능). 위치 좌표, 이동 경로, 기기 내 획득 시각, 별명, 연령대, 한줄 일기, 광고 ID는 전송하지 않습니다.</p>
         <p>서버 저장 및 IP 처리: Cloudflare Workers와 Cloudflare D1(무료 플랜)을 통해 처리되며, HTTPS 요청 과정에서 이용자 IP 주소(CF-Connecting-IP)가 Cloudflare 글로벌 인프라에 전달·국외 처리될 수 있습니다. DB에는 HMAC-SHA256(서버 비밀키, 설치 번호:장소 ID) 키(claims), 장소별 카운트와 최초 기록의 서버 수신 시각(stamp_counts.first_at), 남용 방지용 요청 IP의 HMAC 앞 16자 및 한국 날짜별 요청 수(limits, 일일 상한 500건, 지난 날짜 행은 이후 요청 시 2% 확률로 정리)만 저장하며, 설치 번호 원문과 원본 IP는 DB에 저장하지 않습니다.</p>
         <p>비완전 익명성 고지: 무작위 설치 번호와 장소 ID의 조합이라도 기기의 특정 장소 스탬프 획득 사실과 통신상 IP 노출이 연관될 수 있으므로, 본 기능을 '완전한 익명 데이터'라고 단정하지 않습니다.</p>
@@ -231,10 +208,10 @@
       </article>
 
       <article class="legal-article" id="sec-9">
-        <h2><span class="legal-article__num">제9조</span>이용 대상 연령(만 16세 이상) 및 레거시 데이터 호환 안내</h2>
+        <h2><span class="legal-article__num">제9조</span>이용 대상 연령 (만 16세 이상)</h2>
         <p>포그스탬프 웹사이트와 앱 서비스는 만 16세 이상 이용자를 대상으로 제공되며, 만 16세 미만 및 개인정보보호법·위치정보법상 만 14세 미만 아동을 대상으로 설계·지향되지 않습니다.</p>
-        <p>앱 온보딩(ProfileForm)에는 별도의 본인인증이나 법정대리인 확인 절차 없이 이용자가 로컬에서 직접 확인하는 체크박스('만 16세 이상이에요' / '포그스탬프는 만 16세 이상을 위한 앱이에요')가 적용되어 있으며, 확인 시 기기에 age: 'adult', family: false로 저장됩니다.</p>
-        <p>기존 테스트 빌드에 있던 '가족과 함께 탐험(family)' 기능과 3단계 연령 선택은 2026년 11월 21일부로 종료되었습니다. 이전 빌드에서 'teen' 또는 'child'로 저장된 구 프로필은 실행 시 온보딩 확인 화면이 다시 열려 만 16세 이상 확인을 다시 거쳐야 하며(!ageConfirmed), 코드 내 레거시 teen/child/family 필드와 child 상태의 위치 기록·희소 집계 차단 가드(recorder.ts, rarityCore.ts)는 구 데이터 호환을 위해서만 유지됩니다. 구 데이터의 family 플래그 역시 아동의 이름·계정·개별 경로를 만들거나 보호자 위치 추적을 제공하지 않습니다.</p>
+        <p>앱 시작 화면에는 별도의 본인인증이나 법정대리인 확인 절차 없이 이용자가 직접 확인하는 '만 16세 이상이에요' 체크박스가 적용되어 있으며, 이는 기기 내 자기확인 절차입니다.</p>
+        <p>아동 전용 서비스가 아니므로 만 14세 미만 아동의 개인정보를 의도적으로 수집하지 않으며, 문의 이메일 등을 통해 만 14세 미만 아동의 정보가 전달된 것이 확인되면 지체 없이 파기합니다.</p>
       </article>
 
       <article class="legal-article" id="sec-10">

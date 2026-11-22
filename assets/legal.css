@@ -247,50 +247,6 @@ a {
   font-family: var(--font-mono);
 }
 
-/* Summary highlight cards */
-.summary-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 32px;
-}
-@media (max-width: 1023px) {
-  .summary-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 639px) {
-  .summary-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-.summary-card {
-  min-width: 0;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  padding: 20px;
-  display: grid;
-  gap: 8px;
-  align-content: start;
-  overflow-wrap: anywhere;
-}
-.summary-card__label {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--muted);
-}
-.summary-card__value {
-  font: 500 18px/1.3 var(--font-display);
-  color: var(--accent);
-}
-.summary-card__detail {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.55;
-  color: var(--ink);
-}
-
 /* Content Grid: TOC + Articles */
 .legal-layout {
   display: grid;
@@ -569,9 +525,6 @@ a {
   }
   .legal-body {
     max-width: none;
-  }
-  .summary-grid {
-    grid-template-columns: repeat(2, 1fr);
   }
   .legal-article {
     page-break-inside: avoid;

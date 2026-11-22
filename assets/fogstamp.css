@@ -395,7 +395,7 @@ h3, .t-h3, .card--row > h3, .card > h3, .fs-tour-copy h3, #faq .faq__item h3, .f
 .fs-app__open {
   position: relative;
   min-width: 0;
-  height: 520px;
+  height: 580px;
   padding: var(--s-5);
   display: grid;
   align-items: center;
@@ -584,6 +584,12 @@ h3, .t-h3, .card--row > h3, .card > h3, .fs-tour-copy h3, #faq .faq__item h3, .f
   background: var(--ground-bg);
   border-radius: var(--r-lg);
   padding: clamp(14px, 2.5vw, 28px);
+}
+@media (min-width: 1280px) {
+  #explore[data-moment="pinned-chapters"].is-live .mo-pc__visuals {
+    aspect-ratio: 1 / 1;
+    max-height: 580px;
+  }
 }
 .fs-pc-phone {
   height: 100%;
@@ -1039,13 +1045,39 @@ h3, .t-h3, .card--row > h3, .card > h3, .fs-tour-copy h3, #faq .faq__item h3, .f
     padding: 18px 20px;
   }
 }
+@media (min-width: 1280px) {
+  #faq .fs-faq-top {
+    align-items: stretch;
+  }
+  #faq .fs-faq-top > .span-5 {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-4);
+  }
+  #faq .fs-status-block {
+    margin-top: auto;
+    padding: 24px;
+    gap: var(--s-3);
+  }
+  #faq .fs-status-rows > li {
+    padding-block: 11px;
+  }
+}
 @media (min-width: 640px) and (max-width: 1023px) {
   #faq.section {
-    --padt: 84px;
-    --padb: 32px;
+    --padt: 72px;
+    --padb: 24px;
+  }
+  #faq .fs-status-block {
+    margin-top: var(--s-3);
+    padding: 16px;
+    gap: var(--s-2);
+  }
+  #faq .fs-status-rows > li {
+    padding-block: 7px;
   }
   #faq .faq__item {
-    padding: 14px 0;
+    padding: 11px 0;
   }
   #faq .faq--cols > :nth-child(odd) {
     grid-column: 1 / span 6;
@@ -1056,32 +1088,40 @@ h3, .t-h3, .card--row > h3, .card > h3, .fs-tour-copy h3, #faq .faq__item h3, .f
 }
 @media (min-width: 1024px) and (max-width: 1279px) {
   #faq.section {
-    --padt: 84px;
-    --padb: 40px;
+    --padt: 72px;
+    --padb: 24px;
   }
   #faq > .wrap {
-    row-gap: 96px;
+    row-gap: 72px;
+  }
+  #faq .fs-status-block {
+    margin-top: var(--s-2);
+    padding: 16px;
+    gap: var(--s-2);
+  }
+  #faq .fs-status-rows > li {
+    padding-block: 7px;
   }
   #faq .group:first-child .faq__item,
   #faq .faq--cols .faq__item {
-    padding: 12px 0;
+    padding: 10px 0;
   }
   #faq .faq__item p,
   #faq .fs-license-card p {
-    line-height: 1.44;
+    line-height: 1.4;
   }
 }
 @media (max-width: 639px) {
   #faq.section {
     --hm: 2;
-    --padt: 64px;
-    --padb: 14px;
+    --padt: 56px;
+    --padb: 10px;
     min-height: calc(2 * 100lvh);
   }
   #faq > .wrap {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 2px;
   }
   #faq .fs-faq-top {
     gap: 4px;
@@ -1095,8 +1135,8 @@ h3, .t-h3, .card--row > h3, .card > h3, .fs-tour-copy h3, #faq .faq__item h3, .f
   }
   #faq .fs-status-block {
     margin-top: 2px;
-    padding: 9px 12px;
-    gap: 3px;
+    padding: 8px 12px;
+    gap: 2px;
   }
   #faq .fs-status-rows > li {
     display: flex;
@@ -1105,8 +1145,8 @@ h3, .t-h3, .card--row > h3, .card > h3, .fs-tour-copy h3, #faq .faq__item h3, .f
     justify-content: space-between;
     align-items: baseline;
     gap: 2px 8px;
-    padding-block: 3px;
-    font-size: 13.5px;
+    padding-block: 2px;
+    font-size: 13px;
   }
   #faq .fs-status-rows .rows__name {
     flex: 0 0 auto;
@@ -1121,7 +1161,7 @@ h3, .t-h3, .card--row > h3, .card > h3, .fs-tour-copy h3, #faq .faq__item h3, .f
   }
   #faq .faq__item,
   #faq .faq--cols .faq__item {
-    padding: 3px 0;
+    padding: 2px 0;
     gap: 1px;
   }
   #faq .faq--cols {
@@ -1130,11 +1170,11 @@ h3, .t-h3, .card--row > h3, .card > h3, .fs-tour-copy h3, #faq .faq__item h3, .f
   #faq .faq__item p,
   #faq .fs-license-card p {
     font-size: 16px;
-    line-height: 1.3;
+    line-height: 1.24;
   }
   #faq .fs-license-card {
     margin-top: 4px;
-    padding: 9px 12px;
+    padding: 8px 12px;
     gap: 4px;
   }
   footer.closing {
@@ -1178,4 +1218,53 @@ footer.closing .footer__col a {
 }
 footer.closing .footer__legal {
   align-items: center;
+}
+
+/* ---------------------------------------------------------------- Store download button slots */
+.fs-store-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.fs-play-ico {
+  flex: none;
+  display: block;
+}
+.fs-closing-head {
+  align-items: start;
+}
+.fs-closing-head > .span-6:first-child {
+  display: grid;
+  gap: var(--s-3);
+}
+.fs-closing-head > .span-6:first-child .t-lead {
+  color: var(--ink);
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  max-width: 44ch;
+}
+.fs-closing-head .fs-closing-actions {
+  display: grid;
+  gap: var(--s-2);
+  justify-items: start;
+  text-align: left;
+  align-self: start;
+}
+.fs-closing-head .btn-row {
+  gap: var(--s-4);
+}
+.fs-download-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: color-mix(in oklab, var(--ink) 82%, transparent);
+}
+@media (max-width: 639px) {
+  .fs-closing-head .fs-closing-actions {
+    justify-items: stretch;
+  }
+  .fs-closing-head .btn-row {
+    gap: var(--s-2);
+  }
 }
