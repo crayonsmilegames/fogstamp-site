@@ -14,7 +14,7 @@
 - **Effective Date (Legal Docs):** 2026-11-21 (Terms v1.0)
 - **Catalog & Regions:** 66개 지역 384곳(메인 명소 267 · 숨은 발견 117) · 서울 25구 199곳 · 경기 31시군 166곳 · 부산 10구군 19곳 · 36개 테마 랠리 · 53개 행정동 길 밝힘률 Lv1~Lv6(부천 37 · 구로 16)
 - **Local-First Privacy:** 위치 기록 기본 OFF · 원시 이동 경로 30일 기기 보관 후 정리 · 밝힌 안개 지도 및 스탬프는 직접 삭제 전까지 기기 보관 · 4단계 구분 삭제 · Android 자동 백업 비활성화(`allowBackup="false"`) · 광고/분석 SDK 0개
-- **Optional External Requests:** ① 온라인 지도 켜기 선택 시 OpenStreetMap 공용 타일(`tile.openstreetmap.org`, IP·타일 영역 전송), ② 만 16세 이상 이용자가 별도 동의(Opt-in) 시 희소 스탬프 집계(`worldquest-rarity.crayonsmile.workers.dev`, 무작위 설치 UUID·장소 ID 전송, 완전 익명으로 단정하지 않음), ③ Wear OS 워치 연동
+- **Optional External Requests:** ① 온라인 지도 켜기 선택 시 선택한 스타일에 따라 OpenFreeMap(`tiles.openfreemap.org`, 기본 '종이' 포함 7종) 또는 OpenStreetMap(`tile.openstreetmap.org`, 'OSM' 스타일)으로 IP·타일 영역 전송, ② 만 16세 이상 이용자가 별도 동의(Opt-in) 시 희소 스탬프 집계(`worldquest-rarity.crayonsmile.workers.dev`, 무작위 설치 UUID·장소 ID 전송, 완전 익명으로 단정하지 않음), ③ Wear OS 워치 연동
 
 ## Pages & Documentation
 

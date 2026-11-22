@@ -130,7 +130,7 @@
         <li><a href="#sec-3">제3조 이메일 문의 시 처리 정보</a></li>
         <li><a href="#sec-4">제4조 기기 내 처리 정보 및 접근권한</a></li>
         <li><a href="#sec-5">제5조 보관 기간·파생 데이터·4단계 삭제</a></li>
-        <li><a href="#sec-6">제6조 온라인 지도(OSM) 열람 통신</a></li>
+        <li><a href="#sec-6">제6조 온라인 지도(OpenFreeMap · OpenStreetMap) 열람 통신</a></li>
         <li><a href="#sec-7">제7조 선택 동의 희소 스탬프 집계</a></li>
         <li><a href="#sec-8">제8조 수동 내보내기·결산 카드·워치 연동</a></li>
         <li><a href="#sec-9">제9조 이용 대상 연령 (만 16세 이상)</a></li>
@@ -185,10 +185,10 @@
       </article>
 
       <article class="legal-article" id="sec-6">
-        <h2><span class="legal-article__num">제6조</span>온라인 지도(OpenStreetMap) 열람 통신</h2>
-        <p>이용자가 '지도 불러오기' 또는 설정에서 온라인 지도를 켠 경우(기본 미선택), MapLibre가 OpenStreetMap 공용 타일 서버(tile.openstreetmap.org)에서 화면 영역의 래스터 타일을 불러옵니다.</p>
-        <p>이 요청에서는 이용자의 IP 주소, User-Agent(FogStamp/0.2 ...), 보고 있는 지도 타일 좌표(z/x/y)만 전달되며, 기기에 저장된 전체 이동 경로 또는 스탬프 목록은 지도 서버로 전송되지 않습니다.</p>
-        <p>대량 선취득·오프라인 지도 다운로드는 제공하지 않으며, OpenStreetMap의 개인정보·타일 정책(https://osmfoundation.org/wiki/Privacy_Policy)이 적용됩니다.</p>
+        <h2><span class="legal-article__num">제6조</span>온라인 지도(OpenFreeMap · OpenStreetMap) 열람 통신</h2>
+        <p>이용자가 '지도 불러오기' 또는 설정에서 온라인 지도를 켠 경우(기본 미선택), 선택한 지도 스타일에 따라 MapLibre가 외부 지도 서버에서 화면 영역의 타일·글꼴을 불러옵니다. 기본 '종이' 등 7종 벡터 스타일은 OpenFreeMap 공용 서버(tiles.openfreemap.org)를 사용하고, 목록의 'OSM' 스타일을 고른 경우에만 OpenStreetMap 공용 래스터 서버(tile.openstreetmap.org)를 사용합니다.</p>
+        <p>이 요청에서는 이용자의 IP 주소, User-Agent(FogStamp/0.2 ...), 보고 있는 지도 타일 영역(z/x/y)만 전달되며, 기기에 저장된 전체 이동 경로 또는 스탬프 목록은 지도 서버로 전송되지 않습니다.</p>
+        <p>지도 제공 서버가 바뀌는 경우에는 안내 화면을 통해 재동의를 받으며(원할 경우 기존 OSM 지도로 계속 보기 가능), 대량 선취득·오프라인 지도 다운로드는 제공하지 않습니다. 각 서버에는 OpenFreeMap 개인정보 안내(https://openfreemap.org/privacy/) 또는 OpenStreetMap 개인정보·타일 정책(https://osmfoundation.org/wiki/Privacy_Policy)이 적용됩니다.</p>
       </article>
 
       <article class="legal-article" id="sec-7">
@@ -258,10 +258,10 @@
               </tr>
               <tr>
                 <td data-label="구분">온라인 지도 (선택)</td>
-                <td data-label="제공자 / 처리 주체">OpenStreetMap Foundation</td>
+                <td data-label="제공자 / 처리 주체">OpenFreeMap · OpenStreetMap Foundation</td>
                 <td data-label="발생 시점">앱 내 '온라인 지도' ON 시 지도 열람</td>
                 <td data-label="전달 정보">IP 주소, User-Agent, 요청 타일 영역(z/x/y)</td>
-                <td data-label="비고">전체 이동선 미전송 · 설정에서 언제든 OFF 가능</td>
+                <td data-label="비고">스타일에 따라 tiles.openfreemap.org(기본 종이 등 7종) 또는 tile.openstreetmap.org(OSM) 연결 · 전체 이동선 미전송 · 언제든 OFF</td>
               </tr>
               <tr>
                 <td data-label="구분">희소 스탬프 집계 (선택)</td>
@@ -305,7 +305,7 @@
         <a href="../sitemap.xml">sitemap.xml</a>
       </div>
     </div>
-    <p class="legal-footer__meta">지도 © OpenStreetMap 기여자 · ODbL · 행정동 통계청 SGIS · vuski/admdongkor (CC BY 4.0) · 장소 자료 서울특별시 · 한국관광공사 TourAPI · 공공데이터포털</p>
+    <p class="legal-footer__meta">지도 © OpenMapTiles · OpenFreeMap · OpenStreetMap 기여자 · ODbL · 행정동 통계청 SGIS · vuski/admdongkor (CC BY 4.0) · 장소 자료 서울특별시 · 한국관광공사 TourAPI · 공공데이터포털</p>
   </div>
 </footer>
 
