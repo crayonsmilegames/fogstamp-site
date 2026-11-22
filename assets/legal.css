@@ -4,13 +4,13 @@
 }
 
 :root {
-  --bg: #f4eddf;
-  --surface: #eae0d0;
-  --card: #faf6ee;
-  --ink: #3a2a20;
-  --muted: #655446;
-  --accent: #2f5233;
-  --accent-ink: #f4eddf;
+  --bg: #fcfcfa;
+  --surface: #f1f5f1;
+  --card: #ffffff;
+  --ink: #16221c;
+  --muted: #4b5d53;
+  --accent: #177e54;
+  --accent-ink: #ffffff;
   --line: color-mix(in oklab, var(--ink) 12%, transparent);
   --line-strong: color-mix(in oklab, var(--ink) 24%, transparent);
   --font-display: "Instrument Sans", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
@@ -460,8 +460,8 @@ a {
 
 /* Footer */
 .legal-footer {
-  background: #3a2a20;
-  color: #f4eddf;
+  background: #13241c;
+  color: #f7faf8;
   padding-block: 48px 40px;
   overflow-wrap: anywhere;
 }
@@ -486,17 +486,17 @@ a {
   min-height: 44px;
   text-decoration: underline;
   text-underline-offset: 4px;
-  text-decoration-color: color-mix(in oklab, #f4eddf 35%, transparent);
+  text-decoration-color: color-mix(in oklab, #f7faf8 35%, transparent);
 }
 .legal-footer__links a:hover {
-  text-decoration-color: #f4eddf;
+  text-decoration-color: #f7faf8;
 }
 .legal-footer__meta {
-  color: #afa396;
+  color: #a6bbb0;
   font-size: 13px;
   margin-top: 16px;
   padding-top: 16px;
-  border-top: 1px solid color-mix(in oklab, #f4eddf 16%, transparent);
+  border-top: 1px solid color-mix(in oklab, #f7faf8 16%, transparent);
   overflow-wrap: anywhere;
 }
 
