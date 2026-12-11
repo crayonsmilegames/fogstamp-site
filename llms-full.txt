@@ -10,7 +10,7 @@
 - **지원 플랫폼:** Android (`com.fogstamp.app`, `minSdk: 30`) 및 Wear OS 동반 워치 앱
 - **출시 상태:** Google Play 출시 준비 중 (현재 확정된 스토어 URL·평점·리뷰 없음)
 - **이용 대상 연령:** 만 16세 이상 (16+)
-- **법적 문서 기준일:** 2026년 11월 21일 (시행일 `2026-11-21`, 이용약관 `v1.0`)
+- **법적 문서 기준일:** 개인정보처리방침 `v1.1` 2026년 12월 12일 시행, 이용약관 `v1.0` 2026년 11월 21일 시행
 - **요금 및 수익화:** 무료 앱 · 광고 없음 · 인앱결제(IAP) 없음 · 구독 없음 · 광고/분석 SDK 없음
 
 ---
@@ -48,7 +48,8 @@
 
 ### 2.1 기본 원칙 및 권한
 - **위치 기록 기본값:** `OFF` (첫 실행 화면만으로 OS 위치 권한을 요청하지 않음).
-- **권한 분리:** 화면을 보는 동안 기록(`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, 약 5초 간격)과 일상 자동 기록(`ACCESS_BACKGROUND_LOCATION`, 사전 고지 시트 후 요청, `FOREGROUND_SERVICE_LOCATION` 상단 알림 `"포그스탬프 · 일상 탐험 기록"`)을 구분합니다.
+- **기록 방식(2026-12-12 기준):** 위치 기록은 "항상 기록"과 "끄기" 두 가지입니다. 켜면 앱을 닫거나 화면이 꺼져도 기록하며, 위치 '항상 허용'(`ACCESS_BACKGROUND_LOCATION`, 사전 고지 시트 후 요청)과 Android 13+ 알림이 필요하고 기록 중 상단 알림이 표시됩니다. 지도 화면은 기록이 꺼져 있어도 현재 위치를 한 번 조회하며 저장하지 않습니다.
+- **걸음 수:** Android 10+ `ACTIVITY_RECOGNITION`. 걸음 센서로 하루 합계만 한국 날짜별로 기기에 저장하고 서버로 보내지 않습니다. Health Connect·Google 피트니스는 쓰지 않습니다. 내 정보에서 끄거나 "걸음 기록 삭제"로 지울 수 있습니다.
 - **알림 및 잠금화면 보호:** Android 13+ `POST_NOTIFICATIONS`, `VIBRATE`. 스탬프 알림 채널 3종(`enter`, `ready`, `quiet`)은 무음이며 `Notification.VISIBILITY_PRIVATE`로 잠금화면에는 장소 이름 없이 `"포그스탬프 / 스탬프 알림이 있어요"`만 표시하고 `setLocalOnly(true)`를 적용합니다.
 - **제거된 권한:** `ACCESS_LOCAL_NETWORK`, `RECORD_AUDIO`, `SYSTEM_ALERT_WINDOW`, `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE`는 매니페스트에서 제거(`tools:node="remove"`)되었습니다.
 - **광고·분석 SDK:** 0개 (회원가입·로그인 서버 없음, 사용자 위치 보관 서버 없음).
@@ -74,7 +75,7 @@
    - GitHub Pages 호스팅으로 접속 시 IP·요청 정보가 GitHub 서버(국외 포함)에 전달될 수 있음.
    - 웹폰트(Google Fonts): 소개 웹사이트는 화면 표시를 위해 Google Fonts(`fonts.googleapis.com` / `fonts.gstatic.com`)에서 영문·숫자 웹폰트(`Instrument Sans`, `DM Mono`)를 불러오며(한글은 기기 시스템 글꼴 사용), 이 과정에서 이용자의 IP 주소 및 브라우저 요청 정보가 국외 Google 서버에 전달될 수 있음(`https://policies.google.com/privacy`).
 2. **온라인 지도 (`mapConsent` 및 스타일 선택 시 사용):**
-   - 기본 '종이'·'밤' 등 7종 벡터 스타일은 OpenFreeMap(`tiles.openfreemap.org`), 목록의 'OSM' 스타일 선택 시에는 OpenStreetMap(`tile.openstreetmap.org`)으로 IP, User-Agent(`FogStamp/0.2 ...`), 열람 타일 영역(`z/x/y`) 전달(© OpenMapTiles © OpenStreetMap contributors). 전체 이동 경로 업로드 없음.
+   - 기본 '손그림'과 '종이'·'밤' 등 벡터 스타일은 OpenFreeMap(`tiles.openfreemap.org`), 목록의 'OSM' 스타일 선택 시에는 OpenStreetMap(`tile.openstreetmap.org`)으로 IP, User-Agent(`FogStamp/0.2 ...`), 열람 타일 영역(`z/x/y`) 전달(© OpenMapTiles © OpenStreetMap contributors). 전체 이동 경로 업로드 없음.
 3. **선택 동의 희소 스탬프 집계 (`https://worldquest-rarity.crayonsmile.workers.dev`):**
    - Cloudflare Workers + D1 무료 플랜. 초기 상태는 미선택(미응답)이며 동의 전이나 거절 시 어떠한 정보도 전송하지 않음.
    - 참여 동의 시 무작위 설치 UUID v4와 장소 ID(`place`)만 전송(좌표·경로·획득 시각·별명·연령대·일기·광고 ID 미전송).

@@ -348,6 +348,26 @@ a {
 .legal-article a {
   overflow-wrap: anywhere;
 }
+.legal-article h3 {
+  margin: 22px 0 10px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.legal-article ul {
+  margin: 0 0 14px;
+  padding-left: 1.3em;
+}
+.legal-article li {
+  margin: 0 0 6px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.legal-article .legal-table-wrap {
+  margin: 0 0 16px;
+}
 .legal-notice-box {
   margin-top: 16px;
   padding: 16px 20px;
